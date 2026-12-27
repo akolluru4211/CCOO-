@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CampusCare Relay: an explainable local AI agent for campus maintenance triage.">
+<title>CampusCare Relay | AI maintenance triage</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar"><a href="./" class="brand"><span class="mark" aria-hidden="true">✳</span><span>CampusCare <b>Relay</b><small>Maintenance triage agent</small></span></a><span class="pill green"><span class="dot"></span> Local model · No API</span></header>
+<main>
+<section class="hero">
+  <div><div class="eyebrow">COSMICRAFT / OPEN INNOVATION</div><h1>Turn campus issues<br>into <em>clear next actions.</em></h1><p>One report. An AI agent classifies the issue, checks safety, finds duplicates, and proposes the right service desk—before a human saves the ticket.</p></div>
+  <div class="stats"><div><strong>120</strong><span>Synthetic training reports</span></div><div><strong>6</strong><span>Service categories</span></div><div><strong>4</strong><span>Auditable agent tools</span></div></div>
+</section>
+<div class="banner"><strong>Prototype sandbox:</strong> All example offices, tickets and SLAs are fictional. This app stores drafts in this browser only. It does not contact maintenance or emergency services.</div>
+<div class="workspace">
+<section class="card intake">
+<header><span class="number">01</span><div><h2>Describe an issue</h2><p>The agent works with ordinary language.</p></div></header>
+<div class="preset-row" aria-label="Load example"><button class="preset" id="sampleNew">Routine report</button><button class="preset" id="sampleDupe">Duplicate report</button><button class="preset" id="sampleUrgent">Safety hazard</button><button class="preset" id="sampleUnclear">Unclear report</button></div>
+<form id="reportForm">
+<label for="description">What happened?</label><textarea id="description" rows="4" maxlength="800" placeholder="Example: Wi-Fi keeps disconnecting when I upload assignments…"></textarea>
+<label for="location">Where is the issue?</label><input id="location" maxlength="150" placeholder="Building, floor, room">
+<label for="impact">Who is affected?</label><select id="impact"><option value="individual">One person / workstation</option><option value="group">Several students / shared room</option><option value="many">Whole floor / many people</option></select>
+<label class="check"><input type="checkbox" id="danger"> I see an immediate safety concern</label>
+<button class="primary" type="submit"><span>Run triage agent</span><span>→</span></button>
+</form>
+</section>
+<section class="card results" id="results" aria-live="polite">
+<header><span class="number">02</span><div><h2>Agent recommendation</h2><p>Review the evidence, then decide.</p></div></header>
+<div id="resultBody" class="empty"><div class="emptyIcon">✳</div><h3>Ready to triage</h3><p>Enter your report or load an example and run the agent to see its recommendation and tool trace.</p></div>
+</section>
+</div>
+<section class="card tickets">
+<header><span class="number">03</span><div><h2>Local ticket register</h2><p>Reviewable, browser-only sample and draft tickets.</p></div><div class="actions"><button class="secondary" id="exportBtn">Export JSON</button><button class="secondary" id="resetBtn">Reset samples</button></div></header>
+<div class="table-scroll"><table><thead><tr><th>ID</th><th>Incident</th><th>Location</th><th>Priority</th><th>Status</th></tr></thead><tbody id="ticketRows"></tbody></table></div>
+<div id="status" class="sr-only" role="status"></div>
+</section>
+<section class="explain"><div><h2>How the agent thinks</h2><p>Classification is a local, trained multinomial Naive Bayes model, not a live LLM or keyword-only chatbot. It learns from 120 synthetic labeled text examples; model posteriors are not calibrated probabilities of real-world correctness.</p></div><div><h2>Boundaries</h2><p>Policy rules catch hazard phrases and override the learned prediction. Duplicate matches are lexical hypotheses. Human verification is required; no real dispatch, live directory, or institutional SLA is integrated.</p></div></section>
+</main>
+<footer>CampusCare Relay · Original prototype for Cosmicraft AI Agent Hackathon 2026 · AI-assisted development disclosed in README.</footer>
+<script type="module" src="./app.mjs"></script>
+</body></html>
