@@ -1,0 +1,25 @@
+PASS all 120 labeled synthetic training examples exist
+holdout: electrical electrical 0.536 
+holdout: electrical electrical 0.720 
+holdout: plumbing plumbing 0.984 
+holdout: plumbing plumbing 0.986 
+holdout: network network 0.986 
+holdout: network network 0.827 
+holdout: accessibility accessibility 0.967 
+holdout: accessibility accessibility 0.839 
+holdout: cleanliness cleanliness 0.842 
+holdout: cleanliness cleanliness 0.952 
+holdout: general general 0.887 
+holdout: general general 0.754 
+PASS held-out synthetic examples route above 75% (not field accuracy)
+Held out synthetic model accuracy: 12/12
+PASS routine report yields actionable draft
+PASS duplicate report selects existing same-location ticket
+PASS duplicate is not selected at a different location
+PASS hazard overrides routing and duplicate decision
+PASS unclear report asks clarifying questions
+PASS location is required for local draft
+PASS routine save results in unique ID and review deadline
+PASS manual hazard flag triggers P1
+PASS unseen text is intentionally uncertain
+Passed 11 tests
