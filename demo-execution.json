@@ -1,0 +1,395 @@
+{
+  "model": {
+    "algorithm": "Multinomial Naive Bayes",
+    "trainingExamples": 120,
+    "labels": [
+      "electrical",
+      "plumbing",
+      "network",
+      "accessibility",
+      "cleanliness",
+      "general"
+    ]
+  },
+  "runs": [
+    {
+      "input": {
+        "title": "Routine report",
+        "description": "The classroom wall socket has no electricity and the ceiling lights flicker.",
+        "location": "Engineering Block Room 204",
+        "impact": "group"
+      },
+      "next": "DRAFT",
+      "prediction": {
+        "category": "electrical",
+        "confidence": 0.920018702844134,
+        "margin": 0.882636719319113,
+        "knownTerms": 7,
+        "unknownTerms": 0,
+        "probabilities": [
+          {
+            "category": "electrical",
+            "confidence": 0.920018702844134
+          },
+          {
+            "category": "general",
+            "confidence": 0.03738198352502098
+          },
+          {
+            "category": "plumbing",
+            "confidence": 0.021357154646040648
+          },
+          {
+            "category": "network",
+            "confidence": 0.010678577323020378
+          },
+          {
+            "category": "cleanliness",
+            "confidence": 0.005339288661510179
+          },
+          {
+            "category": "accessibility",
+            "confidence": 0.0052242930002739775
+          }
+        ],
+        "uncertain": false
+      },
+      "safety": {
+        "priority": "P3",
+        "title": "Same-day review",
+        "minutes": 480,
+        "reason": "Shared learning space affected; review within eight hours."
+      },
+      "duplicate": null,
+      "questions": [],
+      "route": "Electrical maintenance",
+      "trace": [
+        {
+          "tool": "classify_incident",
+          "status": "OK",
+          "summary": "Local NB model ranked Electrical first (92% model posterior; 7 recognized tokens)."
+        },
+        {
+          "tool": "check_safety_policy",
+          "status": "OK",
+          "summary": "P3 · Same-day review. Shared learning space affected; review within eight hours."
+        },
+        {
+          "tool": "search_open_tickets",
+          "status": "OK",
+          "summary": "No similar open ticket at the exact normalized location."
+        },
+        {
+          "tool": "choose_next_action",
+          "status": "DECISION",
+          "summary": "DRAFT · Route: Electrical maintenance. No external dispatch."
+        }
+      ],
+      "description": "The classroom wall socket has no electricity and the ceiling lights flicker.",
+      "location": "Engineering Block Room 204",
+      "rationale": "Propose a local draft; a human checks the details before saving.",
+      "categoryLabel": "Electrical",
+      "draft": {
+        "id": "CC-104",
+        "category": "electrical",
+        "location": "Engineering Block Room 204",
+        "description": "The classroom wall socket has no electricity and the ceiling lights flicker.",
+        "priority": "P3",
+        "route": "Electrical maintenance",
+        "status": "Open",
+        "createdAt": "2026-12-27T12:50:00.000Z",
+        "reviewBy": "2026-12-27T20:50:00.000Z",
+        "modelConfidence": 0.920018702844134
+      }
+    },
+    {
+      "input": {
+        "title": "Possible duplicate",
+        "description": "Campus Wi-Fi network keeps disconnecting in the library.",
+        "location": "Central Library Floor 2",
+        "impact": "group"
+      },
+      "next": "REVIEW_DUPLICATE",
+      "prediction": {
+        "category": "network",
+        "confidence": 0.9111631017425746,
+        "margin": 0.8858530155830586,
+        "knownTerms": 4,
+        "unknownTerms": 2,
+        "probabilities": [
+          {
+            "category": "network",
+            "confidence": 0.9111631017425746
+          },
+          {
+            "category": "plumbing",
+            "confidence": 0.025310086159515986
+          },
+          {
+            "category": "cleanliness",
+            "confidence": 0.025310086159515986
+          },
+          {
+            "category": "general",
+            "confidence": 0.013821817846288147
+          },
+          {
+            "category": "accessibility",
+            "confidence": 0.012498568384417305
+          },
+          {
+            "category": "electrical",
+            "confidence": 0.01189633970768792
+          }
+        ],
+        "uncertain": false
+      },
+      "safety": {
+        "priority": "P3",
+        "title": "Same-day review",
+        "minutes": 480,
+        "reason": "Shared learning space affected; review within eight hours."
+      },
+      "duplicate": {
+        "ticket": {
+          "id": "CC-101",
+          "category": "network",
+          "description": "Campus wifi disconnecting in library",
+          "location": "Central Library Floor 2",
+          "priority": "P3",
+          "status": "Open",
+          "createdAt": "2026-12-26T09:30:00+05:30"
+        },
+        "similarity": 0.5
+      },
+      "questions": [],
+      "route": "IT service desk",
+      "trace": [
+        {
+          "tool": "classify_incident",
+          "status": "OK",
+          "summary": "Local NB model ranked Network / IT first (91% model posterior; 4 recognized tokens)."
+        },
+        {
+          "tool": "check_safety_policy",
+          "status": "OK",
+          "summary": "P3 · Same-day review. Shared learning space affected; review within eight hours."
+        },
+        {
+          "tool": "search_open_tickets",
+          "status": "MATCH",
+          "summary": "CC-101: same location and category; 50% term overlap. Human must verify."
+        },
+        {
+          "tool": "choose_next_action",
+          "status": "DECISION",
+          "summary": "REVIEW_DUPLICATE · Route: IT service desk. No external dispatch."
+        }
+      ],
+      "description": "Campus Wi-Fi network keeps disconnecting in the library.",
+      "location": "Central Library Floor 2",
+      "rationale": "Review the existing report first to avoid redundant work.",
+      "categoryLabel": "Network / IT"
+    },
+    {
+      "input": {
+        "title": "Safety hazard",
+        "description": "There are sparks and a burning smell from a wall socket near my desk.",
+        "location": "Physics Lab Room 101",
+        "impact": "group"
+      },
+      "next": "ESCALATE",
+      "prediction": {
+        "category": "electrical",
+        "confidence": 0.8574423935212341,
+        "margin": 0.8126997724161099,
+        "knownTerms": 6,
+        "unknownTerms": 0,
+        "probabilities": [
+          {
+            "category": "electrical",
+            "confidence": 0.8574423935212341
+          },
+          {
+            "category": "general",
+            "confidence": 0.04474262110512419
+          },
+          {
+            "category": "plumbing",
+            "confidence": 0.03919847003395084
+          },
+          {
+            "category": "cleanliness",
+            "confidence": 0.03919847003395084
+          },
+          {
+            "category": "network",
+            "confidence": 0.009799617508487674
+          },
+          {
+            "category": "accessibility",
+            "confidence": 0.009618427797252478
+          }
+        ],
+        "uncertain": false
+      },
+      "safety": {
+        "priority": "P1",
+        "title": "Safety review",
+        "minutes": 0,
+        "reason": "Potential immediate safety hazard. Avoid contact, move to a safe area, and notify campus emergency/security or local emergency services if danger is immediate."
+      },
+      "duplicate": null,
+      "questions": [],
+      "route": "Electrical maintenance",
+      "trace": [
+        {
+          "tool": "classify_incident",
+          "status": "OK",
+          "summary": "Local NB model ranked Electrical first (86% model posterior; 6 recognized tokens)."
+        },
+        {
+          "tool": "check_safety_policy",
+          "status": "ESCALATE",
+          "summary": "P1 · Safety review. Potential immediate safety hazard. Avoid contact, move to a safe area, and notify campus emergency/security or local emergency services if danger is immediate."
+        },
+        {
+          "tool": "search_open_tickets",
+          "status": "OK",
+          "summary": "No similar open ticket at the exact normalized location."
+        },
+        {
+          "tool": "choose_next_action",
+          "status": "DECISION",
+          "summary": "ESCALATE · Route: Electrical maintenance. No external dispatch."
+        }
+      ],
+      "description": "There are sparks and a burning smell from a wall socket near my desk.",
+      "location": "Physics Lab Room 101",
+      "rationale": "Safety policy overrides classification and duplicate matching. Do not wait for this prototype to notify anyone.",
+      "categoryLabel": "Electrical"
+    },
+    {
+      "input": {
+        "title": "Unclear report",
+        "description": "Something is not right.",
+        "location": "",
+        "impact": "individual"
+      },
+      "next": "CLARIFY",
+      "prediction": {
+        "category": "network",
+        "confidence": 0.23063262599132936,
+        "margin": 0.07344988088895829,
+        "knownTerms": 1,
+        "unknownTerms": 2,
+        "probabilities": [
+          {
+            "category": "network",
+            "confidence": 0.23063262599132936
+          },
+          {
+            "category": "general",
+            "confidence": 0.15718274510237107
+          },
+          {
+            "category": "plumbing",
+            "confidence": 0.15375508399421967
+          },
+          {
+            "category": "cleanliness",
+            "confidence": 0.15375508399421967
+          },
+          {
+            "category": "accessibility",
+            "confidence": 0.15327758373336803
+          },
+          {
+            "category": "electrical",
+            "confidence": 0.1513968771844922
+          }
+        ],
+        "uncertain": true
+      },
+      "safety": {
+        "priority": "P4",
+        "title": "Routine review",
+        "minutes": 1440,
+        "reason": "No immediate hazard or wider impact indicated. Review within one working day."
+      },
+      "duplicate": null,
+      "questions": [
+        "Enter the building, floor and room to route accurately.",
+        "Add one concrete symptom (e.g. water dripping, socket sparks, Wi-Fi disconnects)."
+      ],
+      "route": "Facilities intake (manual review)",
+      "trace": [
+        {
+          "tool": "classify_incident",
+          "status": "REVIEW",
+          "summary": "Local NB model ranked Network / IT first (23% model posterior; 1 recognized tokens)."
+        },
+        {
+          "tool": "check_safety_policy",
+          "status": "OK",
+          "summary": "P4 · Routine review. No immediate hazard or wider impact indicated. Review within one working day."
+        },
+        {
+          "tool": "search_open_tickets",
+          "status": "OK",
+          "summary": "No similar open ticket at the exact normalized location."
+        },
+        {
+          "tool": "choose_next_action",
+          "status": "DECISION",
+          "summary": "CLARIFY · Route: Facilities intake (manual review). No external dispatch."
+        }
+      ],
+      "description": "Something is not right.",
+      "location": "",
+      "rationale": "Collect missing evidence before making a confident recommendation.",
+      "categoryLabel": "Network / IT"
+    }
+  ],
+  "register": [
+    {
+      "id": "CC-101",
+      "category": "network",
+      "description": "Campus wifi disconnecting in library",
+      "location": "Central Library Floor 2",
+      "priority": "P3",
+      "status": "Open",
+      "createdAt": "2026-12-26T09:30:00+05:30"
+    },
+    {
+      "id": "CC-102",
+      "category": "plumbing",
+      "description": "Water leaking from tap",
+      "location": "Engineering Block Washroom A",
+      "priority": "P4",
+      "status": "Open",
+      "createdAt": "2026-12-26T11:00:00+05:30"
+    },
+    {
+      "id": "CC-103",
+      "category": "accessibility",
+      "description": "Wheelchair ramp obstructed by furniture",
+      "location": "Main Auditorium Entrance",
+      "priority": "P2",
+      "status": "Open",
+      "createdAt": "2026-12-26T12:15:00+05:30"
+    },
+    {
+      "id": "CC-104",
+      "category": "electrical",
+      "location": "Engineering Block Room 204",
+      "description": "The classroom wall socket has no electricity and the ceiling lights flicker.",
+      "priority": "P3",
+      "route": "Electrical maintenance",
+      "status": "Open",
+      "createdAt": "2026-12-27T12:50:00.000Z",
+      "reviewBy": "2026-12-27T20:50:00.000Z",
+      "modelConfidence": 0.920018702844134
+    }
+  ]
+}
